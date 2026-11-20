@@ -1,0 +1,10 @@
+# Ignore Maven build output
+**/target/
+
+# Ignore local environment secrets
+.env
+.env.*
+!.env.example
+
+# Ignore VS Code local settings
+.vscode/
