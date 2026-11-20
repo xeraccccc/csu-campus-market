@@ -15,8 +15,3 @@ A Java SSM web application for campus item exchange.
 
 ## Project Status
 ### Stage 1 — Project Initiation
-Stage 2 — 
-Stage 3 — 
-Stage 4 — 
-Stage 5 — 
-Stage 6 — 
