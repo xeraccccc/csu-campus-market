@@ -14,4 +14,25 @@ A Java SSM web application for campus item exchange.
 - Maven
 
 ## Project Status
-### Stage 1 — Project Initiation
+### Stage 1 — 立项
+
+
+### Stage 2 — 需求
+
+
+### Stage 3 — 设计
+
+
+### Stage 4 — 实现
+
+
+### Stage 5 — 测试
+
+
+### Stage 6 — 交付
+
+
+### Stage 7 — 管理
+
+
+
