@@ -7,6 +7,21 @@
 </head>
 <body>
   <h1>Campus Loop</h1>
+  <form action="" id="listing-form">
+  <div class="name-field">
+    <label for="sellersName">Seller's Name</label>
+    <input type="text" id="sellersName" name="title" required>
+  </div>
+  <div class="price-field">
+    <label for="sellersPrice">Seller's Price</label>
+    <input type="number" id="sellersPrice" min="0" step="0.01" name="price" required>
+  </div>
+  <div class="condition-field">
+    <label for="sellersProduct">Product's Condition</label>
+    <input type="text" id="sellersProduct" name="itemCondition" required>
+  </div>
+    <button type="submit">Post Listing</button>
+  </form>
   <ul id="listings"></ul>
 </body>
 </html>

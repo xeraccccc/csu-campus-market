@@ -17,3 +17,32 @@ fetch("/campus-loop/api/listings")
     list.textContent = "Could not load listings.";
     console.error(error);
   });
+
+const form = document.querySelector("#listing-form");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const fields = new FormData(form);
+    const listing = {
+        title: fields.get("title"),
+        price: Number(fields.get("price")),
+        itemCondition: fields.get("itemCondition")
+    };
+
+    try {
+        const response = await fetch("/campus-loop/api/listings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(listing)
+        });
+
+        if (response.status !== 201) {
+            throw new Error(`Server returned ${response.status}`);
+        }
+
+        window.location.reload();
+    } catch (error) {
+        alert(`Could not post the listing. ${error.message}`);
+    }
+});
