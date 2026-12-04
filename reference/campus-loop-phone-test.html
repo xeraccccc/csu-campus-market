@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Loop phone-test reference</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <h1>Phone-test quick reference</h1>
+  <dl>
+    <dt><strong>Tomcat</strong></dt>
+    <dd>Serves Campus Loop and its HTTP API on the laptop, port <code>18080</code> in the private test.</dd>
+    <dt><strong><code>campus-loop-phone-verification</code></strong></dt>
+    <dd>Runs MySQL in Docker and holds the phone and iPad listings. MySQL is bound to the laptop’s loopback address.</dd>
+    <dt><strong>Anonymous volume</strong></dt>
+    <dd>Holds the fixture’s database files. Docker removes it when the <code>--rm</code> container exits.</dd>
+    <dt><strong>Named Compose volume</strong></dt>
+    <dd>Holds the separate hosted demo’s database files and can be reused by a replacement container.</dd>
+  </dl>
+  <footer><p><a href="../lessons/0001-campus-loop-phone-verification.html">Return to the lesson</a> · <a href="https://docs.docker.com/reference/cli/docker/container/run/#clean-up---rm">Docker cleanup rules</a></p></footer>
+</main>
+</body>
+</html>

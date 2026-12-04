@@ -93,6 +93,7 @@
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.4.0</version>
                 <configuration>
+                <warSourceExcludes>WEB-INF/campus-loop.war</warSourceExcludes>
                 <webResources>
                     <resource>
                         <directory>${project.basedir}/../frontend</directory>

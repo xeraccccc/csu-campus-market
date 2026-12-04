@@ -17,14 +17,15 @@ public class WebConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/market/**")
                 .addResourceLocations("/market/");
-    }   
-@Bean
-public DataSource dataSource() {
+    }
 
-    MysqlDataSource dataSource = new MysqlDataSource();
-    dataSource.setURL("jdbc:mysql://127.0.0.1:3307/university_project");
-    dataSource.setUser(System.getenv("CAMPUS_LOOP_DB_USER"));
-    dataSource.setPassword(System.getenv("CAMPUS_LOOP_DB_PASSWORD"));
-    return dataSource;
-}
+    @Bean
+    public DataSource dataSource() {
+        MysqlDataSource dataSource = new MysqlDataSource();
+        dataSource.setURL(System.getenv().getOrDefault(
+                "CAMPUS_LOOP_DB_URL", "jdbc:mysql://127.0.0.1:3307/university_project"));
+        dataSource.setUser(System.getenv("CAMPUS_LOOP_DB_USER"));
+        dataSource.setPassword(System.getenv("CAMPUS_LOOP_DB_PASSWORD"));
+        return dataSource;
+    }
 }

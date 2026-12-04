@@ -1,6 +1,7 @@
 const list = document.querySelector("#listings");
+const listingsUrl = "../api/listings";
 
-fetch("http://localhost:8080/campus-loop/api/listings")
+fetch(listingsUrl)
   .then(response => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
@@ -31,7 +32,7 @@ form.addEventListener("submit", async (event) => {
     };
 
     try {
-        const response = await fetch("http://localhost:8080/campus-loop/api/listings", {
+        const response = await fetch(listingsUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(listing)

@@ -1,0 +1,8 @@
+*
+!backend/
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+backend/src/main/webapp/WEB-INF/campus-loop.war
+!frontend/
+!frontend/**

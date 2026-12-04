@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CAMPUS_LOOP_HTTP_PORT:-18081}:8080"
+    environment:
+      CAMPUS_LOOP_DB_URL: jdbc:mysql://db:3306/university_project?sslMode=REQUIRED
+      CAMPUS_LOOP_DB_USER: campus_loop
+      CAMPUS_LOOP_DB_PASSWORD: ${CAMPUS_LOOP_DB_PASSWORD:?Set CAMPUS_LOOP_DB_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://127.0.0.1:8080/campus-loop/api/listings"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: university_project
+      MYSQL_USER: campus_loop
+      MYSQL_PASSWORD: ${CAMPUS_LOOP_DB_PASSWORD:?Set CAMPUS_LOOP_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${CAMPUS_LOOP_DB_ROOT_PASSWORD:?Set CAMPUS_LOOP_DB_ROOT_PASSWORD in .env}
+    volumes:
+      - demo-mysql:/var/lib/mysql
+      - ./backend/sql/listings.sql:/docker-entrypoint-initdb.d/01-listings.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$${MYSQL_PASSWORD}" mysql --protocol=TCP --host=127.0.0.1
+          --user="$${MYSQL_USER}" "$${MYSQL_DATABASE}"
+          --execute='SELECT id FROM listings LIMIT 1' >/dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+volumes:
+  demo-mysql:

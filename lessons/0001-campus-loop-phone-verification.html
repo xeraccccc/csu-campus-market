@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Loop’s phone-test database</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <h1>What runs behind the phone test?</h1>
+  <p><code>campus-loop-phone-verification</code> is the temporary MySQL container that stores listings for the private phone test. Tomcat runs on the laptop and serves the website. The browser sends requests to Tomcat, and the Java app in Tomcat talks to MySQL.</p>
+  <p><strong>Phone or iPad → Tomcat on the laptop → MySQL in Docker</strong></p>
+
+  <h2>Follow one listing</h2>
+  <ol>
+    <li>Tap <strong>Post Listing</strong>. The browser sends the title, price, and condition to the Java API.</li>
+    <li>The controller inserts a row into <code>university_project.listings</code> in the test MySQL container.</li>
+    <li>Refresh. The browser asks Tomcat for the current listings, and the controller reads the rows from MySQL. That’s how the iPad could see the listing the phone had posted. <a href="../backend/src/main/java/com/campusloop/controller/ListingController.java">ListingController.java</a> · <a href="../docs/phone-test.md">Phone-test evidence</a></li>
+  </ol>
+
+  <h2>Check the setup yourself</h2>
+  <pre><code>docker ps --filter name=campus-loop-phone-verification</code></pre>
+  <p>Look for the <code>mysql:8.4</code> image and a mapping like <code>127.0.0.1:56868 → 3306</code>. That mapping lets Java on the laptop reach MySQL. Your phone uses Tomcat’s HTTP port <code>18080</code>. The host-side MySQL port can change when the container is recreated. <a href="../backend/target/phone-fixture.ps1">Phone-test launcher</a> · <a href="https://docs.docker.com/reference/cli/docker/container/run/#publish">Docker port publishing</a></p>
+
+  <h2>Predict what happens before you click Stop</h2>
+  <p>Which preserves the rows in this setup: restarting Tomcat alone, or stopping the MySQL container?</p>
+  <details>
+    <summary>Reveal the answer</summary>
+    <p>Restarting Tomcat preserves the rows because MySQL keeps running. This MySQL container uses <code>--rm</code> and an anonymous data volume, so stopping it removes the container and its test data. The hosted-demo setup uses a named volume to retain rows when its containers are replaced. <a href="https://docs.docker.com/reference/cli/docker/container/run/#clean-up---rm">Docker’s cleanup rules</a> · <a href="../compose.yaml">Compose configuration</a></p>
+  </details>
+
+  <footer>
+    <p>For a quick review, use the <a href="../reference/campus-loop-phone-test.html">phone-test reference</a>. Read <a href="https://docs.docker.com/reference/cli/docker/container/run/#clean-up---rm">Docker’s explanation of <code>--rm</code></a> before managing the container yourself. Ask your agent to walk through a restart if you want to practice telling the two services apart.</p>
+  </footer>
+</main>
+</body>
+</html>

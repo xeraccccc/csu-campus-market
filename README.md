@@ -3,6 +3,8 @@
 校园闲置互助流转平台
 
 A Java SSM web application for campus item exchange.
+
+See the [hosted demo handoff](docs/hosted-demo.md) for local Compose setup and deployment requirements.
  
 ## Technology Stack
 - Java 17
